@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float movementSpeed = 8;
     [SerializeField] private Rigidbody rigidbody;
 
+    [SerializeField] private GameObject projectilePrefab;
 
     // We want it to move FORWARD in the direction it is facing.
     private void FixedUpdate()
@@ -16,6 +17,11 @@ public class Enemy : MonoBehaviour
         rigidbody.MovePosition(transform.position + transform.forward * movementSpeed * Time.fixedDeltaTime);
 
         //rigidbody.AddForce(transform.forward * movementSpeed * Time.fixedDeltaTime * 10);
+
+        if (GlobalSettings.isDebugModeOn)
+        {
+            Debug.Log(gameObject.name + " is moving!");
+        }
     }
 
     // We want it to be able to turn around as well. (STRETCH GOAL)
